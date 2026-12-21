@@ -3806,6 +3806,81 @@ function hashOpen() {
 addEventListener('hashchange', hashOpen); hashOpen();
 })();
 
-</script>
+<script>
+/* ===== Card alignment fix ===== */
+(function () {
+  var style = document.createElement('style');
+  style.textContent = `
+    .cm-grid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)) !important;
+      gap: 14px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .cm-grid > .cm-card {
+      width: auto !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      height: auto !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+      overflow: hidden;
+    }
+    .cm-card * {
+      min-width: 0;
+      max-width: 100%;
+      white-space: normal !important;
+      overflow-wrap: anywhere;
+      text-overflow: clip !important;
+    }
+    .cm-card.cm-row {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: flex-start !important;
+      gap: 14px !important;
+    }
+    .cm-card.cm-row > :first-child { flex: 0 0 auto !important; }
+    .cm-card.cm-row > :last-child  { flex: 1 1 0 !important; }
+  `;
+  document.head.appendChild(style);
+
+  function isCard(el) {
+    return el.querySelector('svg, img, i') &&
+      el.textContent.trim().length > 20 &&
+      el.offsetWidth >= 180 &&
+      el.offsetHeight >= 70 &&
+      el.offsetHeight < 420;
+  }
+
+  function fix() {
+    document.querySelectorAll('body div, body section, body ul').forEach(function (box) {
+      if (box.classList.contains('cm-grid') || box.children.length < 3 || box.closest('.cm-card')) return;
+      var display = getComputedStyle(box).display;
+      if (display.indexOf('grid') < 0 && display.indexOf('flex') < 0) return;
+      var cards = Array.from(box.children);
+      if (!cards.every(isCard)) return;
+      box.classList.add('cm-grid');
+      cards.forEach(function (card) {
+        card.classList.add('cm-card');
+        if (card.children.length === 2) card.classList.add('cm-row');
+      });
+    });
+  }
+
+  var timer;
+  function later() {
+    clearTimeout(timer);
+    timer = setTimeout(fix, 200);
+  }
+
+  window.addEventListener('load', later);
+  document.addEventListener('click', later, true);
+  new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+  later();
+})();
+</script?
 </body>
 </html>

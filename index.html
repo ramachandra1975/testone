@@ -1028,6 +1028,16 @@ body.home .dicon:hover .tile{color:var(--gold);transform:none}
 .hn-brand .hn-logo{height:48px;margin:0;background:none;border:0;box-shadow:none;padding:0;border-radius:0;mix-blend-mode:multiply}
 .hn-brand b{display:block;font-family:'Montserrat',sans-serif;font-size:.98rem;font-weight:800;letter-spacing:2.4px;color:var(--primary-blue);text-transform:uppercase}
 .hn-brand small{display:block;font-size:.8rem!important;letter-spacing:1.4px!important;font-weight:500!important;color:var(--gold);margin-top:2px}
+/* one vertical rhythm for the whole Home column: every gap is --g */
+@media (min-width:761px){
+  :root{--g:clamp(14px,3.4vh,34px)}
+  body.home #hero{gap:var(--g)}
+  body.home #hsearch,body.home .hero-tag,body.home #allapps{margin:0}
+  body.home .hero-word{margin:0;line-height:1.08}
+  body.home #allapps{margin-top:0}
+}
+/* wordmark: one typeface, one weight, one style — only the colour differs */
+.hero-word,.hero-word .w1,.hero-word .w2{font-family:'Playfair Display',Georgia,serif!important;font-weight:800!important;font-style:normal!important;letter-spacing:0}
 
 </style>
 </head>
@@ -3737,7 +3747,7 @@ function layoutHome() {
   if (!WIDE()) { document.body.classList.remove('home'); hero.style.left = ''; icons.style.removeProperty('--rows'); return; }
   if (document.body.classList.contains('home')) {
     const r = hero.getBoundingClientRect(), word = $('.hero-word').getBoundingClientRect();
-    icons.style.setProperty('--iy', Math.round(r.bottom + 14) + 'px');
+    icons.style.setProperty('--iy', Math.round(r.bottom + (parseFloat(getComputedStyle(hero).rowGap) || 24)) + 'px');
     const ws = (wm && wm.getBoundingClientRect().height) || 300;
     document.documentElement.style.setProperty('--hy', Math.round(word.top + word.height / 2 - ws / 2) + 'px');
   } else {

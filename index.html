@@ -3819,5 +3819,29 @@ addEventListener('hashchange', hashOpen); hashOpen();
 /* Remove the sideways scrollbar, only in folder-style windows */
 .win-body:has(.fo-body){overflow-x:hidden}
 </style>
+  <style id="cm-card-fix">
+/* Alignment fix for folder-window cards */
+.fitem{min-width:0}
+.fitem>span:not(.mini){flex:1 1 0;min-width:0}
+.fitem h3,.fitem p{overflow-wrap:break-word}
+.fo-grid:not(.fo-dense){grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.fo-grid.fo-dense{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.win-body:has(.fo-body){overflow-x:hidden}
+/* Hide the small-caps site address under each card */
+.fitem .ext{display:none!important}
+</style>
+<script id="cm-card-fix-js">
+/* Removes the plain-text "xxx.culturalmusings.com" line from cards; other descriptions stay */
+(function(){
+  var re=/^[a-z0-9.-]+\.culturalmusings\.com\/?$/i;
+  function clean(){
+    document.querySelectorAll('.fitem p').forEach(function(p){
+      if(re.test(p.textContent.trim())) p.remove();
+    });
+  }
+  clean();
+  new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>

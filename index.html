@@ -1020,6 +1020,15 @@ body.home .tile{color:var(--primary-blue)}
 body.home .dicon .lbl{color:var(--primary-blue);font-size:.6rem}
 body.home .dicon:hover .tile{color:var(--gold);transform:none}
 
+#homenav nav{align-items:center}
+.hn-logo{height:46px;width:auto;margin-left:6px;mix-blend-mode:multiply;filter:contrast(1.05)}
+.hn-logo{mix-blend-mode:normal;border-radius:10px;background:#fff;padding:3px;box-shadow:0 3px 12px rgba(15,34,64,.15);border:1px solid rgba(197,160,89,.5)}
+
+.hn-brand{display:flex;align-items:center;gap:12px;opacity:1!important;text-transform:none;letter-spacing:0}
+.hn-brand .hn-logo{height:48px;margin:0;background:none;border:0;box-shadow:none;padding:0;border-radius:0;mix-blend-mode:multiply}
+.hn-brand b{display:block;font-family:'Montserrat',sans-serif;font-size:.98rem;font-weight:800;letter-spacing:2.4px;color:var(--primary-blue);text-transform:uppercase}
+.hn-brand small{display:block;font-size:.8rem!important;letter-spacing:1.4px!important;font-weight:500!important;color:var(--gold);margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -1089,7 +1098,7 @@ body.home .dicon:hover .tile{color:var(--gold);transform:none}
 </header>
 
 <!-- ═══ DESKTOP ═══ -->
-<nav id="homenav" aria-label="Home"><div class="hn-brand">Cultural Musings<small>Portal 1.0</small></div><nav><a data-act="search">Search</a><a data-act="apps">All Apps</a><a data-act="contact">Collaborate</a><a data-act="desk">Desktop</a></nav></nav>
+<nav id="homenav" aria-label="Home"><div class="hn-brand"><img class="hn-logo" data-img="logo.jpg" alt="Aesthetics of Society logo"><span><b>Aesthetics of Society</b><small>culturalmusings.com</small></span></div><nav><a data-act="search">Search</a><a data-act="apps">All Apps</a><a data-act="contact">Collaborate</a><a data-act="desk">Desktop</a></nav></nav>
 <main id="desktop">
   <div id="icons" role="group" aria-label="Applications"></div>
 

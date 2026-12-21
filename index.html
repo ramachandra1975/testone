@@ -3772,6 +3772,7 @@ $$('#homenav a').forEach(a => a.onclick = () => {
   else if (k === 'contact') openApp('contact');
   else setMode('desk');
 });
+
 /* ── Images: local file → live culturalmusings.com → embedded copy ── */
 const LIVE = 'https://www.culturalmusings.com/';
 function chain(img, name, embedded) {
@@ -3794,35 +3795,92 @@ if (window.CM_LOGO) document.documentElement.style.setProperty('--logo-img', 'ur
 const dk = document.getElementById('desktop'); if (dk) { const w = document.createElement('div'); w.className = 'wmk wmk-desk'; w.setAttribute('aria-hidden', 'true'); dk.prepend(w); }
 const fav = document.querySelector('link[rel=icon]'); if (fav && window.CM_LOGO) fav.href = window.CM_LOGO;
 $$('.brand-fallback').forEach(f => f.style.display = 'none');
+
 /* ── Deep links: index.html#author, #natya, #contact … ── */
 function hashOpen() {
-  const h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase();
-  if (!h) return;
-  const map = {
-    'author-intro': 'author',
-    'works-ideologies': 'works',
-    'karanas-section': 'p_karanas',
-    'subdomains-section': 'domains',
-    'karanas': 'p_karanas',
-    'natya': 'p_natya',
-    'insights': 'p_insights',
-    'sanskrit': 'p_sanskrit'
-  };
+  const h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase(); if (!h) return;
+  const map = { 'author-intro': 'author', 'works-ideologies': 'works', 'karanas-section': 'p_karanas', 'subdomains-section': 'domains', 'karanas': 'p_karanas', 'natya': 'p_natya', 'insights': 'p_insights', 'sanskrit': 'p_sanskrit' };
   const id = map[h] || h;
-  if (APPS.some(a => a.id === id)) openApp(id);
-  else if (SD_DATA[h]) openSD(h);
+  if (APPS.some(a => a.id === id)) openApp(id); else if (SD_DATA[h]) openSD(h);
 }
-addEventListener('hashchange', hashOpen);
-hashOpen();
+addEventListener('hashchange', hashOpen); hashOpen();
 })();
-</script>
-<style>
-/* Card alignment fix */
-.fitem { min-width: 0; }
-.fitem > span:last-child { flex: 1; min-width: 0; }
-.fitem h3,
-.fitem p,
-.fitem .ext { overflow-wrap: anywhere; }
-</style>
+
+<script>
+/* ===== Card alignment fix ===== */
+(function () {
+  var style = document.createElement('style');
+  style.textContent = `
+    .cm-grid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)) !important;
+      gap: 14px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .cm-grid > .cm-card {
+      width: auto !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      height: auto !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+      overflow: hidden;
+    }
+    .cm-card * {
+      min-width: 0;
+      max-width: 100%;
+      white-space: normal !important;
+      overflow-wrap: anywhere;
+      text-overflow: clip !important;
+    }
+    .cm-card.cm-row {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: flex-start !important;
+      gap: 14px !important;
+    }
+    .cm-card.cm-row > :first-child { flex: 0 0 auto !important; }
+    .cm-card.cm-row > :last-child  { flex: 1 1 0 !important; }
+  `;
+  document.head.appendChild(style);
+
+  function isCard(el) {
+    return el.querySelector('svg, img, i') &&
+      el.textContent.trim().length > 20 &&
+      el.offsetWidth >= 180 &&
+      el.offsetHeight >= 70 &&
+      el.offsetHeight < 420;
+  }
+
+  function fix() {
+    document.querySelectorAll('body div, body section, body ul').forEach(function (box) {
+      if (box.classList.contains('cm-grid') || box.children.length < 3 || box.closest('.cm-card')) return;
+      var display = getComputedStyle(box).display;
+      if (display.indexOf('grid') < 0 && display.indexOf('flex') < 0) return;
+      var cards = Array.from(box.children);
+      if (!cards.every(isCard)) return;
+      box.classList.add('cm-grid');
+      cards.forEach(function (card) {
+        card.classList.add('cm-card');
+        if (card.children.length === 2) card.classList.add('cm-row');
+      });
+    });
+  }
+
+  var timer;
+  function later() {
+    clearTimeout(timer);
+    timer = setTimeout(fix, 200);
+  }
+
+  window.addEventListener('load', later);
+  document.addEventListener('click', later, true);
+  new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+  later();
+})();
+</script?
 </body>
 </html>
